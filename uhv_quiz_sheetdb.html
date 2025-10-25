@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>UHV Unit-2 — Pro Quiz (Created by Karthik Hegde)</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg1:#0f172a; --bg2:#071032;
+    --card:#0b1220; --accent:#7c3aed; --accent2:#06b6d4;
+    --muted:#94a3b8; --glass: rgba(255,255,255,0.04);
+    --success:#10b981; --danger:#ef4444;
+    --opt-bg:linear-gradient(90deg,rgba(124,58,237,0.35),rgba(6,182,212,0.35));
+  }
+  *{box-sizing:border-box;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;}
+  html,body{height:100%;margin:0;background:linear-gradient(160deg,var(--bg1),var(--bg2));color:#e6eef8;}
+  .wrap{max-width:1000px;margin:28px auto;padding:24px;}
+  .brand{display:flex;align-items:center;gap:16px;margin-bottom:18px}
+  .logo{
+    width:64px;height:64px;border-radius:14px;
+    background:linear-gradient(135deg,var(--accent),#4f46e5);
+    display:flex;align-items:center;justify-content:center;font-weight:800;
+    box-shadow:0 10px 30px rgba(12,16,40,0.6);font-size:20px;
+  }
+  .title{font-size:20px;font-weight:700;line-height:1;color:#f8fafc}
+  .subtitle{font-size:13px;color:var(--muted);margin-top:2px}
+  .card{background:rgba(255,255,255,0.03);border-radius:14px;padding:20px;box-shadow:0 10px 30px rgba(2,6,23,0.6);}
+  .intro{display:grid;grid-template-columns:1fr 360px;gap:20px;align-items:center}
+  .intro-left{padding:12px}
+  .big{font-size:28px;font-weight:800;margin-bottom:6px}
+  .lead{color:var(--muted);margin-bottom:12px}
+  .name-wrap{display:flex;gap:8px}
+  .name-input{flex:1;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit;font-size:15px}
+  .btn{
+    display:inline-flex;gap:8px;align-items:center;padding:12px 18px;border-radius:12px;border:0;cursor:pointer;
+    font-weight:700;background:linear-gradient(90deg,var(--accent),var(--accent2));color:white;
+    box-shadow:0 8px 30px rgba(79,70,229,0.18);transition:transform .15s ease,box-shadow .15s;
+  }
+  .btn:hover{transform:translateY(-3px);box-shadow:0 16px 40px rgba(79,70,229,0.22)}
+  .btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.1);color:var(--muted);font-weight:600}
+  .intro-right{position:relative;min-height:200px;border-radius:12px;overflow:hidden;background:linear-gradient(135deg,#1e1e2f,#27274a);padding:16px;color:#fff}
+  .tag{font-size:13px;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,0.06);display:inline-block;margin-bottom:8px}
+  .quiz-top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:12px}
+  .timer{display:flex;gap:10px;align-items:center;font-weight:700}
+  .timer .bubble{background:rgba(255,255,255,0.05);padding:8px 12px;border-radius:999px;font-weight:800;}
+  .progress{flex:1;margin-left:18px}
+  .progress-bar{height:12px;background:rgba(255,255,255,0.06);border-radius:999px;overflow:hidden}
+  .progress-bar > i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));width:0%}
+  .qcard{padding:18px;border-radius:12px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.05)}
+  .qno{font-weight:800;color:var(--accent);margin-bottom:6px}
+  .qtext{font-size:18px;font-weight:700;margin-bottom:14px}
+  .options{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .opt{
+    padding:14px;border-radius:10px;border:none;cursor:pointer;font-weight:700;
+    background:var(--opt-bg);color:#fff;transition:transform .15s,box-shadow .15s;text-align:left;
+  }
+  .opt:hover{transform:translateY(-3px);box-shadow:0 6px 18px rgba(124,58,237,0.3);}
+  .opt.selected{outline:2px solid #fff;transform:translateY(-3px) scale(1.02);}
+  .meta{color:var(--muted);font-weight:600}
+  .small{font-size:13px;color:var(--muted)}
+  .result{display:grid;grid-template-columns:1fr 340px;gap:18px;align-items:start}
+  .score-big{font-size:48px;font-weight:900;color:var(--accent)}
+  .summary{margin-top:8px;color:var(--muted)}
+  .review-list{max-height:520px;overflow:auto;padding-right:8px}
+  .review-item{padding:12px;border-radius:10px;margin-bottom:10px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.05)}
+  .ans{display:inline-block;padding:6px 10px;border-radius:999px;font-weight:700;margin-left:8px}
+  .correct{background:rgba(16,185,129,0.12);color:#10b981}
+  .wrong{background:rgba(239,68,68,0.1);color:#ef4444}
+  footer{margin-top:18px;color:var(--muted);display:flex;justify-content:space-between;align-items:center;gap:12px}
+  @media (max-width:880px){.intro{grid-template-columns:1fr}.options{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="brand">
+      <div class="logo">UHV</div>
+      <div>
+        <div class="title">UHV Unit-2 — Pro Quiz</div>
+        <div class="subtitle">Random 40 questions • 20 minutes • Attendance & Review</div>
+      </div>
+      <div style="margin-left:auto" class="small">Created by <strong>Karthik Hegde</strong></div>
+    </div>
+
+    <div class="card" id="app">
+      <!-- INTRO -->
+      <div id="introScreen">
+        <div class="intro">
+          <div class="intro-left">
+            <div class="big">Enter your name to begin</div>
+            <div class="lead">We’ll record who attended and their score. Name required.</div>
+            <div style="margin-bottom:10px">
+              <div class="tag">20 minutes • Random 40 questions • One per slide</div>
+            </div>
+            <div class="name-wrap">
+              <input id="userName" class="name-input" placeholder="Type your full name..." maxlength="60" />
+              <button id="startBtn" class="btn">Start Quiz</button>
+            </div>
+            <div style="margin-top:12px">
+              <button id="viewLog" class="btn btn-ghost">View Attendance & Scores</button>
+            </div>
+            <div style="margin-top:18px" class="small">Tip: Refresh the page to reshuffle content before starting.</div>
+          </div>
+
+          <div class="intro-right">
+            <div style="font-weight:800;font-size:18px">UHV Unit-2 MCQ Bank</div>
+            <div style="margin-top:10px;color:var(--muted)">This quiz uses the full question bank from your PDF. Each session selects 40 random questions and shuffles options for fairness.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- QUIZ -->
+      <div id="quizScreen" style="display:none">
+        <div class="quiz-top">
+          <div style="display:flex;align-items:center;gap:12px">
+            <div class="timer">
+              <div style="font-size:13px;color:var(--muted)">Time left</div>
+              <div id="timerBubble" class="bubble">20:00</div>
+            </div>
+            <div class="progress">
+              <div class="small">Progress</div>
+              <div class="progress-bar" aria-hidden>
+                <i id="progressFill"></i>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <div class="small meta" id="progressText">0 / 40 done</div>
+            <div style="display:flex;align-items:center;gap:8px">
+              <button id="restartBtn" class="btn btn-ghost">Restart</button>
+              <button id="submitBtn" class="btn">Submit</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="questionContainer"></div>
+
+        <div style="margin-top:12px;display:flex;justify-content:space-between;align-items:center">
+          <div class="small meta" id="qinfo">Question 1 of 40</div>
+          <div class="right">
+            <button id="prevBtn" class="btn btn-ghost">Previous</button>
+            <button id="nextBtn" class="btn">Next</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- RESULT -->
+      <div id="resultScreen" style="display:none">
+        <div class="result">
+          <div class="result-left">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <div>
+                <div class="score-big" id="finalScore">0 / 40</div>
+                <div class="summary" id="scoreSummary">0 correct • 0 incorrect</div>
+              </div>
+              <div style="text-align:right">
+                <div class="small">Participant</div>
+                <div style="font-weight:800" id="participantName">Name</div>
+                <div style="margin-top:12px">
+                  <button id="retakeBtn" class="btn btn-ghost">Retake</button>
+                  <button id="downloadReview" class="btn">Download Review</button>
+                </div>
+              </div>
+            </div>
+
+            <div style="margin-top:16px;">
+              <div style="font-weight:800;margin-bottom:6px">Review Questions</div>
+              <div class="review-list" id="reviewList"></div>
+            </div>
+          </div>
+
+          <div>
+            <div style="padding:12px;border-radius:12px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.03);width:320px">
+              <div style="font-weight:800">Scoreboard</div>
+              <div class="small" style="margin-top:6px;color:var(--muted)">Saved attempts</div>
+              <div id="scoreboardArea" style="margin-top:12px;max-height:420px;overflow:auto"></div>
+              <div style="margin-top:12px;display:flex;gap:8px">
+                <button id="clearLog" class="btn btn-ghost">Clear Log</button>
+                <button id="exportCSV" class="btn">Export CSV</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        <div class="small">© <strong>Karthik Hegde</strong> — UHV Quiz</div>
+        <div class="small">Built with ❤️ • Attractive UI</div>
+      </footer>
+    </div>
+  </div>
+
+<script>
+/*
+  Complete Quiz with SheetDB integration.
+  - Randomly select 40 questions from full bank
+  - Shuffles options
+  - Sends Name, Score, Total, Percentage, Timestamp to SheetDB on submit
+*/
+
+// -------------------- SheetDB URL (user provided) --------------------
+const SHEETDB_URL = "https://sheetdb.io/api/v1/isjma0jqyvppa";
+
+// -------------------- QUESTIONS (full bank) --------------------
+const QUESTIONS_FULL = [
+  {q:"Employing the body physically for the production and maintenance of physical facilities is called as ---------------", opts:["Asan","Pranayam","Labour","None of these"], a:2},
+  {q:"Trust, Respect, Happiness, etc., are the needs of ................", opts:["The Body","The Self (I)","The Self and the Body","None of these"], a:1},
+  {q:"The activities of the body (in response) are .................", opts:["Assuming and Knowing","Assuming and Fulfilling","Recognising and Fulfilling","Knowing and Fulfilling"], a:3},
+  {q:"‘Seer’ means the one that  .................", opts:["Does something","Understands","Experience","All of these"], a:1},
+  {q:"Who is responsible for happiness and unhappiness?", opts:["Body","Self","Outside situations","Society"], a:1},
+  {q:"Human body is an instrument to facilitate", opts:["Sensations","Preconditioning","Right Understanding","Assumptions"], a:0},
+  {q:"When we assume something on the basis of prevailing notion, then it is called as", opts:["Preconditioning","Sensation","Right Understanding","Natural Acceptance"], a:0},
+  {q:"Behaviour on the basis of right understanding and realization is called", opts:["Confused behaviour","Wrong behaviour","Self organized behaviour","All of these"], a:2},
+  {q:"The activity of selecting/tasting is", opts:["Continuous","Variable","Uncertain","None of these"], a:0},
+  {q:"The power/force for the activity of analyzing is", opts:["Desire","Expectations","Realization","Thoughts"], a:3},
+  {q:"When there is harmony among the parts of the body, then it is called a status of", opts:["Sanyam","Swasthya","Both Sanyam and Swasthya","None of these"], a:1},
+  {q:"Harmony should be maintained between", opts:["Body and Life","Self and Society","Society and Environment","All of these"], a:3},
+  {q:"The statement “all parts of the body performing their expected functions” is related with", opts:["Proper upkeep","Self regulation","Sanyam","Swasthya"], a:3},
+  {q:"........... is the central to the human existence", opts:["Body","Self","Physical facilities","None of these"], a:1},
+  {q:"Realization is the activity of", opts:["Self","Body","Both Self and Body","None of these"], a:0},
+  {q:"“Seeing the Self by the Self” means", opts:["The conscious observation of the consciousness","The conscious observation of the material","The conscious observation of the co-existence","None of these"], a:0},
+  {q:"Activities of the body are", opts:["Temporary in Time","Continuous in Time","Discrete in nature","None of these"], a:0},
+  {q:"............ is central to existence", opts:["Body","Physical facility","Co-existence","Self"], a:2},
+  {q:"Which of the following does not lead right understanding in the Self (I)", opts:["A process of do’s don’ts, in which we assume what is being said without verification","A process of self-verification on your own right","Verification of the proposals on the basis of natural acceptance","Verification through experiential validation"], a:0},
+  {q:"Which one of the following is correct?", opts:["Self = Body","Self and Body are in co-existence","Needs of the Self and Body are same","All are correct"], a:1},
+  {q:"Need of the Self is", opts:["Temporary","Quantitative","Qualitative","None of these"], a:2},
+  {q:"The ‘I’ is", opts:["The doer","The enjoyer","The Seer","All of these"], a:3},
+  {q:"The responses of the Self are:", opts:["Knowing and Fulfilling","Knowing, Assuming, Recognising, and Fulfilling","Knowing and Recognising","Knowing, Recognising and Fulfilling"], a:1},
+  {q:"The needs of the Self are fulfilled by", opts:["Right Understanding and Right Feeling","Right Feeling","Right Understanding","Cannot be decided"], a:0},
+  {q:"Which is material unit?", opts:["Body","Physical facility","Physiochemical things","All of these"], a:3},
+  {q:"Which among the following is not an activity of the body", opts:["Assuming","Recognizing","Fulfilling","All of these"], a:3},
+  {q:"Self organization means", opts:["Innateness","Co-existence","Natural characteristics","Form"], a:0},
+  {q:"The Body is a ............. unit; while the Self is a .................. unit.", opts:["Consciousness and Qualitative","Material, Consciousness","Consciousness, Material","Quantitative, Material"], a:1},
+  {q:"Which among the following is a variable unit?", opts:["Form","Co-existence","Innateness","All of these"], a:0},
+  {q:"............ is done with the help of proper food, water and air.", opts:["Protection of the body","Right utilization of the body","Nourishment of the body","Exploitation of the body"], a:2},
+  {q:"What is not the indicator of good health of the Self and Body", opts:["Feeling of self-regulation of the body","Feeling of happiness and prosperity","Feeling of jealousy, anger and competition for others","None of these"], a:2},
+  {q:"When we try to achieve happiness and prosperity by maximizing accumulation and consumption of physical facilities as our primary and only focus of life, we become", opts:["Anti-social","Anti-ecological","Threat to human survival","All of these"], a:3},
+  {q:"On having realization and understanding, we get", opts:["Assurance","Satisfaction","Universality","All of these"], a:3},
+  {q:"Physical facilities are required in ..................... quantity", opts:["Uncertain","Limited","Unlimited","Insignificant"], a:1},
+  {q:"Doer means the one who ................", opts:["Understands","Does something","Experience","All of these"], a:1},
+  {q:"The basic unit of learning human interaction is ........................", opts:["Society","School","Family","Nature"], a:2},
+  {q:"In Value Education ‘Sanyam’ means .......................", opts:["Self exploration","Self evaluation","Self regulation","None of these"], a:2},
+  {q:"‘Sanyam’ is feeling of responsibility for ............... of the body", opts:["Nurturing and protection","Protection and right utilization","Nurturing and right utilization","Nurturing, Protection and Right Utilization"], a:3},
+  {q:"The pleasure obtained from sensations is ....................", opts:["Temporary and source of long lasting happiness","Continuous and source of long lasting happiness","Short lived and continuous","Short lived and temporary"], a:3},
+  {q:"We should make choices with external world based on our ..................", opts:["Natural acceptance","Preconditioning","Sensations","All of these"], a:0},
+  {q:"The Self reads the ................ and gives the ................ to the body", opts:["Instructions, Information","Instructions, Sensation","Sensation, Instruction","Sensation, Information"], a:2},
+  {q:"What leads to Resolution?", opts:["Assuming","Knowing","Recognising","Fulfilling"], a:1},
+  {q:"Which of the following is temporary in existence?", opts:["Space","Consciousness","Material unit","Co-existence"], a:2},
+  {q:"Which of the following is ‘ever’ in existence?", opts:["Space","Consciousness","Material unit","None of these"], a:0},
+  {q:"Which of the following is continuous in existence", opts:["Space","Consciousness","Material unit","None of these"], a:1},
+  {q:"Which among the following is not a characteristic of ‘consciousnesses'?", opts:["Cyclic development","Temporary","Continuous","Recognising"], a:1},
+  {q:"........................ wants to live with continuous happiness", opts:["Body","Self","Plant and animals","Material unit"], a:1},
+  {q:".................... is just used as an instrument of ....................", opts:["Body, Self","Self, Body","Physical facility, Self","Imagination, Preconditioning"], a:0},
+  {q:"Find the wrong statement from the following.", opts:["Self is seer/viewer","Self is doer (decision maker)","Self is enjoyer (the one who experiences)","Self is an instrument of the body"], a:3},
+  {q:"Find the wrong statement", opts:["‘seer’ means one that sees/understands","All the 5 senses are just the instruments enable the Self to see something from outside","All in the process of seeing, the Self is used as an instrument","You can also see within, without using the sensations in the body."], a:2},
+  {q:"Which of the following is a wrong statement?", opts:["Self if the one who decides – what to do and what not to do.","The body is used to express the decision of the Self, if required.","Self may or may not use the body to execute its decisions","What I think is the decision of my body."], a:3},
+  {q:"Which of the following is not a correct statement as far as the relationship of the Body and Self is concerned?", opts:["It is my Self that experiences happiness and unhappiness","It is my body that enjoys the taste of food","It is my Self that feels enthused and depressed","It is my Self that feels angry and delighted"], a:1},
+  {q:"Which among the following statement is correct about the physical facility?", opts:["Physical facilities are required to fulfill the responsibility of the Self toward body","Physical facilities are required to keep the body in good health by nurturing, protection and right utilization of the body.","The required physical facilities could be recognised along with the required quantity for the nurturing, protection and utilization of the body","All of these"], a:3},
+  {q:"What does right utilization of body mean?", opts:["Use the body as an instrument of communication (behaviour)","Use the body as an instrument of labour/work, to obtain necessary physical facility for the body","As an instrument for the continuity of human tradition","All of these"], a:3},
+  {q:"Right utilization ensured of", opts:["Physical facilities","Body","Self","All of these"], a:3}
+];
+
+// -------------------- App state --------------------
+let state = {
+  name: null,
+  questions: [],
+  answers: [],
+  current: 0,
+  secondsLeft: 20 * 60,
+  timerInterval: null,
+  startedAt: null
+};
+
+// Fisher-Yates shuffle
+function shuffle(arr){
+  for(let i=arr.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+// Prepare 40 questions with shuffled options
+function prepareQuestions(){
+  const pool = QUESTIONS_FULL.map((it, idx) => ({...it, id: idx}));
+  shuffle(pool);
+  const pickCount = Math.min(40, pool.length);
+  const chosen = pool.slice(0, pickCount);
+  const out = chosen.map(item => {
+    const opts = item.opts.map((t, i) => ({text: t, orig: i}));
+    shuffle(opts);
+    const newCorrect = opts.findIndex(o => o.orig === item.a);
+    return { id: item.id, q: item.q, opts, correctIndex: newCorrect };
+  });
+  shuffle(out);
+  return out;
+}
+
+// format mm:ss
+function formatTime(s){ const m=Math.floor(s/60); const ss=s%60; return `${String(m).padStart(2,'0')}:${String(ss).padStart(2,'0')}`; }
+
+// render
+function renderQuestion(){
+  const container = document.getElementById('questionContainer');
+  if(!state.questions.length){ container.innerHTML = '<div class="small" style="color:var(--muted)">No questions available.</div>'; return; }
+  const q = state.questions[state.current];
+  container.innerHTML = `
+    <div class="qcard">
+      <div class="qno">Q${state.current+1}</div>
+      <div class="qtext">${q.q}</div>
+      <div class="options" id="optionsWrap"></div>
+    </div>
+  `;
+  const optionsWrap = document.getElementById('optionsWrap');
+  q.opts.forEach((opt, idx) => {
+    const selected = state.answers[state.current] === idx ? 'selected' : '';
+    const btn = document.createElement('button');
+    btn.className = 'opt ' + selected;
+    btn.innerHTML = `<div style="display:flex;gap:10px;align-items:center"><div style="width:26px;height:26px;border-radius:6px;background:rgba(255,255,255,0.06);display:flex;align-items:center;justify-content:center;font-weight:800">${String.fromCharCode(65+idx)}</div><div style="flex:1;text-align:left">${opt.text}</div></div>`;
+    btn.onclick = () => { selectOption(idx); };
+    optionsWrap.appendChild(btn);
+  });
+
+  document.getElementById('qinfo').innerText = `Question ${state.current+1} of ${state.questions.length}`;
+  const done = state.answers.filter(x => x !== null).length;
+  const fill = Math.round((done / state.questions.length) * 100);
+  document.getElementById('progressFill').style.width = fill + '%';
+  document.getElementById('progressText').innerText = `${done} / ${state.questions.length} done`;
+}
+
+// select option
+function selectOption(idx){
+  state.answers[state.current] = idx;
+  renderQuestion();
+}
+
+// navigation
+function goto(index){
+  if(index < 0) index = 0;
+  if(index >= state.questions.length) index = state.questions.length - 1;
+  state.current = index;
+  renderQuestion();
+}
+
+// start quiz
+function startQuiz(){
+  const name = document.getElementById('userName').value.trim();
+  if(!name){ alert('Please enter your name to start.'); document.getElementById('userName').focus(); return; }
+  state.name = name;
+  state.questions = prepareQuestions();
+  state.answers = new Array(state.questions.length).fill(null);
+  state.current = 0;
+  state.secondsLeft = 20 * 60;
+  state.startedAt = Date.now();
+  document.getElementById('introScreen').style.display = 'none';
+  document.getElementById('quizScreen').style.display = 'block';
+  document.getElementById('resultScreen').style.display = 'none';
+  renderQuestion();
+  startTimer();
+}
+
+// timer
+function startTimer(){
+  if(state.timerInterval) clearInterval(state.timerInterval);
+  document.getElementById('timerBubble').innerText = formatTime(state.secondsLeft);
+  state.timerInterval = setInterval(() => {
+    state.secondsLeft--;
+    if(state.secondsLeft <= 0){
+      clearInterval(state.timerInterval);
+      document.getElementById('timerBubble').innerText = "00:00";
+      submitQuiz();
+      return;
+    }
+    document.getElementById('timerBubble').innerText = formatTime(state.secondsLeft);
+  }, 1000);
+}
+
+// Send submission to SheetDB
+async function sendToSheetDB(name, score, total){
+  try{
+    const percentage = ((score/total)*100).toFixed(2) + "%";
+    const payload = { data: [{ Timestamp: new Date().toISOString(), Name: name, Score: score, Total: total, Percentage: percentage }] };
+    await fetch(SHEETDB_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+    console.log("Sent to SheetDB");
+  }catch(err){
+    console.warn("SheetDB send failed", err);
+  }
+}
+
+// submit quiz
+function submitQuiz(){
+  if(state.timerInterval) clearInterval(state.timerInterval);
+  const total = state.questions.length;
+  let correct = 0;
+  const review = [];
+  for(let i=0;i<total;i++){
+    const q = state.questions[i];
+    const sel = state.answers[i];
+    const isCorrect = (sel !== null && sel === q.correctIndex);
+    if(isCorrect) correct++;
+    review.push({ q: q.q, opts: q.opts.map(o => o.text), selected: sel, correctIndex: q.correctIndex });
+  }
+  const incorrect = total - correct;
+
+  // send to SheetDB (async; don't wait)
+  try{ sendToSheetDB(state.name, correct, total); }catch(e){console.warn(e);}
+
+  // show result UI
+  document.getElementById('quizScreen').style.display = 'none';
+  document.getElementById('resultScreen').style.display = 'block';
+  document.getElementById('finalScore').innerText = `${correct} / ${total}`;
+  document.getElementById('scoreSummary').innerText = `${correct} correct • ${incorrect} incorrect`;
+  document.getElementById('participantName').innerText = state.name;
+
+  // populate review
+  const reviewList = document.getElementById('reviewList');
+  reviewList.innerHTML = '';
+  review.forEach((r, idx) => {
+    const isCorrect = r.selected === r.correctIndex;
+    const selText = r.selected === null ? 'No answer' : r.opts[r.selected];
+    const correctText = r.opts[r.correctIndex];
+    const node = document.createElement('div');
+    node.className = 'review-item';
+    node.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center">
+        <div style="font-weight:800">Q${idx+1}. ${r.q}</div>
+        <div><span class="ans ${isCorrect ? 'correct' : 'wrong'}">${isCorrect ? 'Correct' : 'Wrong'}</span></div>
+      </div>
+      <div style="margin-top:8px;color:var(--muted)">
+        Your answer: <strong>${selText}</strong><br/>
+        Correct: <strong>${correctText}</strong>
+      </div>`;
+    reviewList.appendChild(node);
+  });
+
+  saveAttempt({ name: state.name, score: correct, total, timestamp: new Date().toISOString() });
+  renderScoreboard();
+}
+
+// local logging to localStorage as well
+function saveAttempt(item){
+  try{
+    const key = 'uhv_quiz_attempts_v1';
+    const raw = localStorage.getItem(key);
+    const arr = raw ? JSON.parse(raw) : [];
+    arr.push(item);
+    localStorage.setItem(key, JSON.stringify(arr));
+  }catch(e){ console.warn(e); }
+}
+
+// render scoreboard
+function renderScoreboard(){
+  const area = document.getElementById('scoreboardArea');
+  const key = 'uhv_quiz_attempts_v1';
+  const raw = localStorage.getItem(key);
+  const arr = raw ? JSON.parse(raw) : [];
+  if(arr.length === 0){ area.innerHTML = '<div class="small" style="color:var(--muted)">No attempts yet.</div>'; return; }
+  area.innerHTML = '';
+  arr.slice().reverse().forEach(it => {
+    const row = document.createElement('div');
+    row.style.padding = '8px';
+    row.style.borderBottom = '1px solid rgba(255,255,255,0.02)';
+    row.innerHTML = `<div style="font-weight:800">${it.name}</div>
+      <div class="small" style="color:var(--muted)">${new Date(it.timestamp).toLocaleString()}</div>
+      <div style="float:right;font-weight:900">${it.score} / ${it.total}</div>`;
+    area.appendChild(row);
+  });
+}
+
+// restart
+function restartToIntro(){ if(state.timerInterval) clearInterval(state.timerInterval);
+  document.getElementById('introScreen').style.display='block'; document.getElementById('quizScreen').style.display='none';
+  document.getElementById('resultScreen').style.display='none'; document.getElementById('userName').value=''; }
+
+// retake
+function retakeSame(){ document.getElementById('userName').value = state.name || ''; startQuiz(); }
+
+// show log (alert summary)
+function showLog(){
+  const key = 'uhv_quiz_attempts_v1';
+  const raw = localStorage.getItem(key);
+  const arr = raw ? JSON.parse(raw) : [];
+  if(arr.length === 0){ alert('No attempts logged yet.'); return; }
+  const grouped = {};
+  arr.forEach(it => { if(!grouped[it.name]) grouped[it.name]=[]; grouped[it.name].push(it); });
+  let msg = 'Attendance & Best Scores:\\n\\n';
+  Object.keys(grouped).forEach(name => {
+    const attempts = grouped[name];
+    const best = Math.max(...attempts.map(a=>a.score));
+    const last = attempts[attempts.length-1];
+    msg += `${name} — attempts: ${attempts.length}, best: ${best}/${last.total}, last: ${new Date(last.timestamp).toLocaleString()}\\n`;
+  });
+  alert(msg);
+}
+
+// export CSV
+function exportCSV(){
+  const key = 'uhv_quiz_attempts_v1';
+  const raw = localStorage.getItem(key);
+  const arr = raw ? JSON.parse(raw) : [];
+  if(arr.length === 0){ alert('No data to export.'); return; }
+  const rows = [['Name','Score','Total','Timestamp']];
+  arr.forEach(r => rows.push([r.name, r.score, r.total, r.timestamp]));
+  const csv = rows.map(r => r.map(c => `"${String(c).replace(/"/g,'""')}"`).join(',')).join('\n');
+  const blob = new Blob([csv], {type:'text/csv'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href = url; a.download = 'uhv_quiz_attempts.csv';
+  document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+}
+
+// download review
+function downloadReview(){
+  const final = document.getElementById('finalScore').innerText;
+  const name = state.name || 'Participant';
+  let text = `Quiz Review - ${name}\\nScore: ${final}\\n\\n`;
+  state.questions.forEach((q, idx) => {
+    const sel = state.answers[idx];
+    const selText = sel === null ? 'No answer' : q.opts[sel].text;
+    const correctText = q.opts[q.correctIndex].text;
+    text += `Q${idx+1}. ${q.q}\\nYour answer: ${selText}\\nCorrect: ${correctText}\\n\\n`;
+  });
+  const blob = new Blob([text], {type: 'text/plain'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href = url;
+  a.download = `quiz_review_${(new Date()).toISOString().slice(0,19).replace(/[:T]/g,'-')}.txt`;
+  document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+}
+
+// clear local log
+function clearLog(){
+  if(confirm('Clear all saved attempts? This cannot be undone.')){ localStorage.removeItem('uhv_quiz_attempts_v1'); renderScoreboard(); alert('Cleared.'); }
+}
+
+// keyboard nav
+document.addEventListener('keydown', (e) => {
+  if(document.getElementById('quizScreen').style.display === 'block'){
+    if(e.key === 'ArrowRight') document.getElementById('nextBtn').click();
+    if(e.key === 'ArrowLeft') document.getElementById('prevBtn').click();
+  }
+});
+
+// events
+document.getElementById('startBtn').addEventListener('click', startQuiz);
+document.getElementById('nextBtn').addEventListener('click', ()=>{ if(state.current < state.questions.length - 1) goto(state.current + 1); });
+document.getElementById('prevBtn').addEventListener('click', ()=>{ if(state.current > 0) goto(state.current - 1); });
+document.getElementById('submitBtn').addEventListener('click', ()=> { if(confirm('Submit quiz now?')) submitQuiz(); });
+document.getElementById('restartBtn').addEventListener('click', ()=> { if(confirm('Restart will reset current progress. Continue?')) restartToIntro(); });
+document.getElementById('retakeBtn').addEventListener('click', ()=> { if(confirm('Retake quiz now?')) retakeSame(); });
+document.getElementById('viewLog').addEventListener('click', ()=>{ showLog(); });
+document.getElementById('exportCSV').addEventListener('click', exportCSV);
+document.getElementById('downloadReview').addEventListener('click', downloadReview);
+document.getElementById('clearLog').addEventListener('click', clearLog);
+
+// init
+renderScoreboard();
+
+</script>
+</body>
+</html>
